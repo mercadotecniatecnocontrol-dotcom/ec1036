@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EC1036 Modo Supervisor</title>
+<meta name="claude:search" content="Guía interactiva para prepararse para la evaluación del estándar de competencia EC1036, supervisión de la operación segura de una estación de servicio de gasolinas y diésel. Incluye mapa clicable de la estación con lo que hay que revisar y decir, mnemotecnias, tarjetas del glosario, periodicidades de mantenimiento de la NOM-005-ASEA-2016 y un examen de práctica con calificación.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: entrenador de patio, claro y animado, sin infantilizar
+   IDEA: la estación es el examen; recorrerla zona por zona como en la evaluación de campo
+   PICTURE: plano de estación en SVG con zonas clicables que abren su lista de revisión
+   COLOUR and TYPE: verde petróleo, rojo de paro de emergencia, amarillo de señalética; Barlow Condensed + Inter
+   LAYOUT: cuenta regresiva y plano arriba, luego trucos, glosario, tiempos NOM, examen, guion del día */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1530);--ink:light-dark(#0a1a33,#f4f7fc);--mut:light-dark(#2c3a52,#d0d9ea);--g:light-dark(#0b3d91,#8db9ff);--gs:light-dark(#ffffff,#10224a);--r:#c8102e;--y:#c8102e;--card:light-dark(#fff,#0f1c3d);--ln:light-dark(#b9c8e3,#2a3d6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.lead{color:var(--mut);max-width:68ch}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--ink);padding:8px 14px}
+button:focus-visible,a:focus-visible{outline:3px solid #c8102e;outline-offset:2px}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--g)}.scroll a{flex:none;color:#fff;text-decoration:none;font-weight:600;padding:6px 10px;border-radius:8px}.scroll a:hover{background:#ffffff22}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;color:var(--mut)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<style>.hero{background:var(--bg);color:var(--ink);border-bottom:6px solid #c8102e}.hero h1{color:var(--g)}.hero .lead{color:var(--mut)}.scroll{background:#0b3d91}.band+.band{border-top:1px solid var(--ln)}.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}.cd{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.cd div{background:#c8102e;color:#fff;border-radius:12px;padding:10px 14px;text-align:center;min-width:76px}.cd b{display:block;font:700 38px/1 "Barlow Condensed",sans-serif;color:#fff}
+.facts{display:grid;gap:8px;font-size:15px}.facts p{margin:0;padding:10px 14px;background:var(--card);border:1px solid var(--ln);border-left:6px solid #0b3d91;border-radius:6px}
+@media(max-width:800px){.hgrid{grid-template-columns:1fr}}</style>
+<header class="band hero"><div class="wrap hgrid"><div>
+<h1>EC1036 en modo supervisor</h1>
+<p class="lead">No es memorizar una norma: es demostrar que recorres la estación, revisas con las manos, lo dices en voz alta y lo dejas por escrito. Aquí está todo, por pedacitos.</p>
+<div class="cd" id="cd"><div><b id="dd">–</b>días</div><div><b id="hh">–</b>horas</div><div><b id="mm">–</b>min</div></div>
+<p style="margin:0;font-size:15px;color:var(--mut)">para el jueves 11 de diciembre de 2026, 08:00 h</p></div>
+<div class="facts">
+<p><b>Dónde:</b> Servicio Borunda, S.A. de C.V., Carretera Chihuahua–Cd. Aldama km 7, Valle de Chihuahua.</p>
+<p><b>Horario:</b> 08:00 a 10:00 h. Duración estimada del EC: 1 h de gabinete + 2 h de campo.</p>
+<p><b>Para aprobar:</b> suma de reactivos ≥ <b>95.90</b> y al menos un reactivo cumplido en cada criterio de desempeño y de producto.</p>
+<p><b>Resultados:</b> lunes 15 de diciembre, 10:00 h, por Zoom. Luego un Grupo de Dictamen revisa el proceso y el certificado sale en unos 90 días naturales.</p>
+<p><b>Lleva puesto:</b> ropa de algodón y calzado contra impactos y antiderrapante. Te evalúan desde que llegas.</p>
+</div></div></header>
+<nav class="scroll"><a href="#mapa">Mapa del examen</a><a href="#estacion">Recorrido</a><a href="#trucos">Trucos</a><a href="#emerg">Emergencias</a><a href="#docs">Documentos</a><a href="#nom">Tiempos NOM</a><a href="#glos">Glosario</a><a href="#quiz">Examen de práctica</a><a href="#dia">El día</a></nav>
+
+<style>.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.el{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px}.el .code{font:700 26px "Barlow Condensed";color:var(--g)}.el ul{padding-left:18px;margin:8px 0 0}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}.how div{border-top:5px solid var(--g);padding-top:10px}.how b{font-family:"Barlow Condensed";font-size:20px}
+@media(max-width:800px){.three,.how{grid-template-columns:1fr 1fr}}@media(max-width:520px){.three,.how{grid-template-columns:1fr}}</style>
+<section class="band" id="mapa"><div class="wrap">
+<h2>El examen tiene 3 elementos y 4 formas de calificarte</h2>
+<p class="lead">Piénsalo como un día de trabajo del supervisor: primero cuidas a la gente, luego a los fierros, luego a los papeles. En el plan de evaluación son 8 desempeños en campo: 1 operadores, 2 anomalías, 3 EPP, 4 instalaciones, 5 dispensarios, 6 motobombas, 7 accesorios de tanques, 8 limpieza; luego 3 productos, 5 temas de cuestionario, 2 actitudes y 2 emergencias, todo el 11/12.</p>
+<div class="three">
+<div class="el"><div class="code">E3242</div><h3>Supervisar al personal</h3><ul><li>Verificar que los operadores trabajen bien (EPP, revisión del inicio de turno, despacho, limpieza biodegradable, residuos).</li><li>Atender anomalías: acudo, reviso, explico, registro.</li><li>Responder a fuga, derrame, conato e incendio.</li></ul></div>
+<div class="el"><div class="code">E3243</div><h3>Supervisar equipo e instalaciones</h3><ul><li>Portar EPP en área de operación y tanques.</li><li>Instalaciones generales, dispensarios y contenedores, motobombas, accesorios de tanques.</li><li>Conocer elementos, equipos y sistemas.</li></ul></div>
+<div class="el"><div class="code">E3244</div><h3>Supervisar el mantenimiento</h3><ul><li>Comprobar limpieza y orden.</li><li>Presentar manifiesto de residuos, programa de mantenimiento y bitácora.</li><li>Saber los tiempos de mantenimiento de la NOM-005.</li></ul></div>
+</div>
+<div class="how">
+<div><b>Desempeños</b><br>En campo, con guía de observación: te ven hacerlo y te oyen explicarlo.</div>
+<div><b>Productos</b><br>En gabinete, con lista de cotejo: manifiesto, programa y bitácora.</div>
+<div><b>Conocimientos</b><br>Cuestionario: elementos, equipos, sistemas, operación y tiempos NOM-005.</div>
+<div><b>Actitudes</b><br>Limpieza (papeles sin manchas ni tachaduras) y responsabilidad (que el programa se cumpla a tiempo).</div>
+</div></div></section>
+
+<style>.st{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}.plan{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:10px}.plan svg{width:100%;height:auto;display:block}
+.z{cursor:pointer;transition:filter .2s}.z:hover,.z.on{filter:drop-shadow(0 0 4px #c8102e) drop-shadow(0 0 2px #c8102e)}
+.panel{background:var(--card);border:2px solid #0b3d91;border-radius:16px;padding:20px;min-height:300px}.panel ol{padding-left:20px}.say{background:var(--card);border-left:5px solid var(--y);padding:10px 14px;border-radius:8px;font-style:italic;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{min-height:36px;padding:4px 10px;font-size:14px}.chips button.on{background:var(--g);color:#fff;border-color:var(--g)}
+@media(max-width:800px){.st{grid-template-columns:1fr}}</style>
+<section class="band" id="estacion" style="background:var(--gs)"><div class="wrap">
+<h2>Recorre la estación: toca cada zona</h2>
+<p class="lead">En campo te calificarán revisando <b>físicamente</b> y <b>describiendo en voz alta</b>. Toca cualquier pieza del dibujo (o los botones de abajo): te dice qué revisar y qué frase decir. Lo que está bajo la línea punteada va enterrado.</p>
+<div class="st"><div class="plan"><svg viewBox="0 0 760 560" role="img" aria-label="Ilustración de una estación de servicio con techumbre, dispensarios, edificio y tanques vistos en corte">
+<style>.plan text{font:600 12px Inter,sans-serif;fill:#0a1a33;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.plan .t2{font-size:11px;fill:#2c3a52}.ln{stroke:#7d90b3;stroke-width:1.5;fill:#fff}</style>
+<rect x="0" y="360" width="760" height="28" fill="#e6ebf3"/><rect x="0" y="388" width="760" height="172" fill="#f6efe2"/><line x1="0" y1="388" x2="760" y2="388" stroke="#a7916b" stroke-dasharray="6 5"/>
+<text x="12" y="410" class="t2">Subsuelo (vista en corte)</text>
+<polygon points="300,120 700,95 745,140 345,170" fill="#fff" stroke="#b9c8e3"/><polygon points="345,170 745,140 745,162 345,194" fill="#c8102e"/><polygon points="300,120 345,170 345,194 300,142" fill="#9e0c24"/>
+<text x="470" y="128" class="t2">Techumbre</text>
+<rect x="318" y="142" width="12" height="218" fill="#eef2f8" stroke="#b9c8e3"/><rect x="318" y="335" width="12" height="25" fill="#c8102e"/>
+<rect x="360" y="192" width="16" height="168" class="ln"/><rect x="360" y="330" width="16" height="30" fill="#c8102e"/>
+<rect x="700" y="160" width="16" height="200" class="ln"/><rect x="700" y="330" width="16" height="30" fill="#c8102e"/>
+<g class="z" data-k="senal"><rect x="505" y="196" width="72" height="30" fill="#fff" stroke="#c8102e" stroke-width="2"/><text x="512" y="215" style="fill:#c8102e;font-size:11px">NO FUMAR</text><text x="512" y="244">Señales</text></g>
+<g class="z" data-k="paro"><circle cx="368" cy="262" r="12" fill="#c8102e" stroke="#fff" stroke-width="3"/><circle cx="368" cy="262" r="5" fill="#7a0a1c"/><text x="384" y="256">Paro de</text><text x="384" y="270">emergencia</text></g>
+<g class="z" data-k="disp"><rect x="420" y="252" width="64" height="108" rx="4" class="ln"/><rect x="420" y="252" width="64" height="18" fill="#c8102e"/><rect x="430" y="278" width="44" height="22" fill="#0a1a33"/><rect x="438" y="308" width="28" height="14" fill="#c8102e"/><path d="M484 290 q22 10 10 60" fill="none" stroke="#0a1a33" stroke-width="3"/><text x="418" y="244">Dispensario</text></g>
+<g class="z" data-k="disp"><rect x="590" y="236" width="64" height="124" rx="4" class="ln"/><rect x="590" y="236" width="64" height="18" fill="#c8102e"/><rect x="600" y="262" width="44" height="22" fill="#0a1a33"/><rect x="608" y="294" width="28" height="14" fill="#c8102e"/><path d="M654 276 q22 10 10 66" fill="none" stroke="#0a1a33" stroke-width="3"/></g>
+<g class="z" data-k="ext"><rect x="336" y="318" width="16" height="40" rx="7" fill="#c8102e"/><rect x="340" y="310" width="8" height="10" fill="#0a1a33"/><text x="286" y="352">Extintor</text></g>
+<g class="z" data-k="trampa"><rect x="250" y="365" width="64" height="12" fill="#3a4766"/><path d="M258 365v12M266 365v12M274 365v12M282 365v12M290 365v12M298 365v12M306 365v12" stroke="#c9d3e6"/><text x="232" y="400">Trampa de combustibles</text></g>
+<rect x="30" y="224" width="250" height="136" fill="#fff" stroke="#7d90b3" stroke-width="1.5"/><rect x="26" y="208" width="258" height="18" fill="#c8102e"/>
+<g class="z" data-k="elec"><rect x="42" y="262" width="50" height="78" fill="#0b3d91"/><path d="M70 278l-10 18h10l-6 16 14-22h-10l6-12z" fill="#ffd23f"/><text x="38" y="254">Eléctrico</text></g>
+<g class="z" data-k="maq"><rect x="104" y="262" width="50" height="78" fill="#1f5bc4"/><circle cx="129" cy="296" r="12" fill="none" stroke="#fff" stroke-width="3"/><text x="100" y="254">Máquinas</text></g>
+<g class="z" data-k="plan"><rect x="166" y="262" width="50" height="78" fill="#3d6fd1"/><rect x="176" y="286" width="30" height="20" fill="#fff"/><text x="164" y="254">Planta</text></g>
+<g class="z" data-k="res"><rect x="228" y="262" width="44" height="78" fill="#c8102e"/><path d="M238 300h24l-4 26h-16z" fill="#fff"/><text x="224" y="254">Residuos</text></g>
+<g class="z" data-k="cont"><polygon points="418,388 486,388 478,440 426,440" fill="#dbe6fa" stroke="#0b3d91" stroke-width="2" stroke-dasharray="5 3"/><polygon points="588,388 656,388 648,440 596,440" fill="#dbe6fa" stroke="#0b3d91" stroke-width="2" stroke-dasharray="5 3"/><text x="318" y="432">Contenedores</text><text x="318" y="446">de dispensario</text></g>
+<path d="M452 440 V470 M622 440 V470 M452 470 H500 M622 470 H520" stroke="#7d90b3" stroke-width="4" fill="none"/>
+<g class="z" data-k="tanq"><rect x="420" y="478" width="300" height="70" rx="35" fill="#0b3d91"/><rect x="428" y="486" width="284" height="54" rx="27" fill="none" stroke="#8db9ff" stroke-dasharray="4 4"/><text x="486" y="518" style="fill:#fff;stroke:#0b3d91">Tanque de doble pared</text></g>
+<g class="z" data-k="moto"><rect x="496" y="388" width="30" height="20" fill="#dbe6fa" stroke="#0b3d91" stroke-width="2"/><rect x="503" y="408" width="16" height="74" fill="#1f5bc4"/><text x="474" y="380">Motobomba</text></g>
+<g class="z" data-k="acc"><rect x="560" y="388" width="12" height="92" fill="#9fb0cc"/><rect x="592" y="388" width="12" height="92" fill="#9fb0cc"/><rect x="624" y="388" width="12" height="92" fill="#9fb0cc"/><rect x="656" y="388" width="12" height="92" fill="#9fb0cc"/><ellipse cx="566" cy="386" rx="11" ry="4" fill="#0a1a33"/><ellipse cx="598" cy="386" rx="11" ry="4" fill="#0a1a33"/><ellipse cx="630" cy="386" rx="11" ry="4" fill="#0a1a33"/><ellipse cx="662" cy="386" rx="11" ry="4" fill="#0a1a33"/><text x="560" y="462">Accesorios</text></g>
+<g class="z" data-k="vent"><rect x="738" y="60" width="8" height="420" fill="#7d90b3"/><path d="M732 60h20" stroke="#0a1a33" stroke-width="4"/><text x="684" y="54">Venteo</text></g>
+</svg></div>
+<div class="panel" id="zp" aria-live="polite"></div></div>
+<div class="chips" id="chips"></div>
+</div></section>
+
+<style>.mn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.m{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:18px}.big{font:700 34px/1 "Barlow Condensed";color:var(--r);letter-spacing:.02em;margin:4px 0 10px}.m ul{padding-left:18px;margin:0}
+@media(max-width:700px){.mn{grid-template-columns:1fr}}</style>
+<section class="band" id="trucos"><div class="wrap"><h2>Trucos para que no se te olvide nada</h2>
+<p class="lead">Frases tontas que se quedan pegadas. Repítelas en el carro.</p><div class="mn">
+<div class="m"><h3>Residuos peligrosos</h3><div class="big">CRETIB</div><ul><li><b>C</b>orrosivo · <b>R</b>eactivo · <b>E</b>xplosivo</li><li><b>T</b>óxico ambiental · <b>I</b>nflamable · <b>B</b>iológico-infeccioso</li></ul><p>"Con Reglas Evitamos Tirar Inflamables Bobamente".</p></div>
+<div class="m"><h3>Anomalía reportada</h3><div class="big">VOY · VEO · DIGO · ANOTO</div><ul><li>Acudo al lugar</li><li>Reviso físicamente</li><li>Le explico al operador cómo resolverla</li><li>La registro en la bitácora de operación y mantenimiento</li></ul></div>
+<div class="m"><h3>Qué vigilo de los operadores</h3><div class="big">E·R·S·L·R</div><ul><li><b>E</b>PP puesto</li><li><b>R</b>evisión diaria del área al inicio del turno</li><li><b>S</b>uministro según procedimiento</li><li><b>L</b>impieza diaria con productos biodegradables</li><li><b>R</b>esiduos según políticas de la estación</li></ul><p>"Eres Responsable, Supervisa, Limpia, Recoge".</p></div>
+<div class="m"><h3>Contenedor (dispensario o motobomba)</h3><div class="big">BOTA · TIERRA · GLÁNDULA · APE/EYS · COPLE</div><ul><li>Sello mecánico tipo bota con abrazaderas y tornillería</li><li>Tierra física</li><li>Sello tipo glándula (goma del cable)</li><li>Cajas APE y sellos EYS con compuesto sellador</li><li>Coples flexibles AP sin rotura, torcedura ni fuga</li><li>Dispensario: además shut-off y válvulas de paso. Motobomba: además detector mecánico de fugas.</li></ul></div>
+</div></div></section>
+
+<style>.em{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}.steps{counter-reset:s;list-style:none;padding:0;margin:0}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--ln)}.steps li::before{content:counter(s);background:var(--r);color:#fff;font:700 22px/44px "Barlow Condensed";text-align:center;border-radius:50%;height:44px}
+.fire{background:var(--r);color:#fff;border-radius:16px;padding:20px}.fire .big{color:var(--y)}
+@media(max-width:800px){.em{grid-template-columns:1fr}}</style>
+<section class="band" id="emerg" style="background:var(--gs)"><div class="wrap"><h2>Emergencias: el orden sí importa</h2>
+<div class="em"><div><h3>Fuga, derrame o conato de incendio</h3><p class="lead">Truco: <b>"CORTA, PARA, APAGA, SACA, CORRIGE, LAVA, GUARDA"</b>.</p><ol class="steps">
+<li><span><b>Corta</b> la energía eléctrica de los equipos que originaron el derrame.</span></li>
+<li><span><b>Para:</b> activa el sistema de paro por emergencia de la instalación.</span></li>
+<li><span><b>Apaga</b> (elimina) fuentes de calor o ignición cercanas al derrame.</span></li>
+<li><span><b>Saca</b> (evacúa) al personal ajeno a la instalación.</span></li>
+<li><span><b>Corrige</b> el origen del derrame.</span></li>
+<li><span><b>Lava</b> con abundante agua y recolecta el producto en la trampa de combustibles.</span></li>
+<li><span><b>Guarda</b> los residuos peligrosos en el almacén temporal.</span></li></ol></div>
+<div class="fire"><h3>Incendio de la estación</h3><div class="big">PARO · EVACÚO · LLAMO</div><ol><li>Accionar el paro de emergencia.</li><li>Coordinar la evacuación del personal.</li><li>Alertar a Bomberos, Protección Civil y servicios médicos.</li></ol><p style="font-size:14px">En la vida real sigue el procedimiento de emergencia autorizado de la estación; no te expongas.</p></div></div></div></section>
+
+<style>table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}th,td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{background:var(--g);color:#fff;font-weight:600}.tip{font-size:14px;color:var(--mut);margin-top:10px}</style>
+<section class="band" id="docs"><div class="wrap"><h2>Los 3 papeles que te revisan en gabinete</h2>
+<p class="lead">Lista de cotejo: si falta un dato, falta un reactivo. Y recuerda: sin manchas ni tachaduras.</p>
+<table class="stack"><thead><tr><th>Documento</th><th>Debe contener</th><th>Truco</th></tr></thead><tbody>
+<tr><td><b>Manifiesto de Entrega, Transporte y Recepción de Residuos Peligrosos</b> (original)</td><td>Número de folio · número de registro como empresa generadora · nombre y número de autorización de transportista y de disposición final · nombre del residuo y característica CRETIB · tres secciones firmadas (generador, transportista, destinatario)</td><td>"<b>FRANC-3</b>": Folio, Registro, Autorizaciones, Nombre+CRETIB, 3 firmas</td></tr>
+<tr><td><b>Programa de mantenimiento preventivo y correctivo</b></td><td>Detalle de equipos e instalaciones según manuales o indicaciones de fabricantes, proveedores y constructores · periodicidad de actividades en un año calendario</td><td>"<b>Qué y cada cuándo</b>, en 12 meses"</td></tr>
+<tr><td><b>Bitácora de operación y mantenimiento</b></td><td>Nombre de la estación · domicilio · nombre del equipo y firmas de trabajadores autorizados · detalle de incidencias o actividades · registro de limpiezas · firma autógrafa de quien registró · fecha y hora</td><td>"<b>No Dejes En Duda La Firma Fechada</b>": Nombre, Domicilio, Equipo, Detalle, Limpiezas, Firma, Fecha y hora</td></tr>
+</tbody></table>
+<table style="margin-top:16px" class="stack"><thead><tr><th>Preventivo</th><th>Correctivo</th></tr></thead><tbody><tr><td>Programado: limpieza, lubricación, ajuste y sustitución de piezas para mantener todo en óptimas condiciones.</td><td>No programado: reparar o sustituir lo dañado o lo que no funciona, para operar seguro.</td></tr></tbody></table>
+</div></section>
+
+<section class="band" id="nom" style="background:var(--gs)"><div class="wrap"><h2>Cada cuánto: tiempos de mantenimiento NOM-005-ASEA-2016</h2>
+<p class="lead">Es el conocimiento 5 del cuestionario. Lo más preguntable: diario, cada 30 días, cada 90, cada 4 meses, cada 6 meses y anual.</p>
+<table class="stack"><thead><tr><th>Frecuencia</th><th>Actividad</th></tr></thead><tbody>
+<tr><td><b>Diario</b></td><td>Revisar la trampa de combustibles (presencia de hidrocarburo y que opere). Limpiar áreas generales, exterior de dispensarios, mangueras, pistolas y pisos de despacho.</td></tr>
+<tr><td><b>Mensual / cada 30 días</b></td><td>Detección de fugas con datos de control de inventarios · reporte impreso de niveles de producto y agua en la consola · contenedores de derrames en boquillas de llenado · registros y tapas de llenado y de vapores (limpios, secos, herméticos) · contenedores de dispensarios y motobombas sin daño y herméticos · limpieza de rejillas y registros.</td></tr>
+<tr><td><b>Cada 90 días</b></td><td>Limpieza de drenajes.</td></tr>
+<tr><td><b>Cada 4 meses</b></td><td>Señalización y marcaje horizontal.</td></tr>
+<tr><td><b>Cada 6 meses</b></td><td>Instalaciones eléctricas.</td></tr>
+<tr><td><b>Anual</b></td><td>Protección catódica (limpiar y apretar conexiones) · dictamen de operación y mantenimiento (año calendario).</td></tr>
+<tr><td><b>Hermeticidad de tuberías</b></td><td>2 pruebas antes de arrancar, la 3.ª al año 5 y, desde el año 6, una cada año.</td></tr>
+<tr><td><b>Según fabricante o programa</b></td><td>Planta de emergencia, sensores, extintores, pararrayos y tierras físicas, limpieza de tanques; filtros cuando se saturan.</td></tr>
+</tbody></table>
+<p class="tip">Extintores (NOM-005, construcción): de 9 kg tipo ABC, recorrido máximo de 10 m; mínimo 1 por isla, 2 en almacenamiento, 1 en cuarto de máquinas, 2 por cada 30 m² de oficina y 1 en el almacén de residuos peligrosos. Ojo: el 25-nov-2026 se publicó la NOM-023-ASEA-2026 que sustituye a la NOM-005; tu plan de evaluación cita la NOM-005, así que estudia esa.</p>
+</div></section>
+
+<style>.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}.fc{text-align:left;min-height:120px;padding:14px;border-radius:14px;border:1px solid var(--ln);background:var(--card)}.fc b{font:700 21px "Barlow Condensed";color:var(--g);display:block}.fc.open{background:var(--g);color:#fff}.fc.open b{color:#fff}.fc span{display:none}.fc.open span{display:block;font-size:14px;margin-top:6px}.fc.open i{display:none}.fc i{font-size:13px;color:var(--mut)}</style>
+<section class="band" id="glos"><div class="wrap"><h2>Glosario en tarjetas</h2><p class="lead">Lee la palabra, di tú la definición y luego tócala para ver si atinaste.</p><div class="cards" id="cards"></div></div></section>
+
+<style>.q{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px;max-width:760px}.opts{display:grid;gap:8px;margin:14px 0}.opts button{text-align:left}.opts .ok{background:#1e8c5a;color:#fff;border-color:#1e8c5a}.opts .no{background:var(--r);color:#fff;border-color:var(--r)}.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--y);width:0;transition:width .3s}.exp{font-size:15px;color:var(--mut)}</style>
+<section class="band" id="quiz" style="background:var(--gs)"><div class="wrap"><h2>Examen de práctica</h2><p class="lead">Preguntas al estilo del cuestionario. Necesitas sacar casi perfecto: la meta real es 95.90.</p>
+<div class="q" id="q"></div></div></section>
+
+<style>.day{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.day div{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--ln)}.day b{font:700 24px "Barlow Condensed";color:var(--g);display:block}.chk label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--ln)}.chk input{width:22px;height:22px;flex:none;accent-color:var(--g)}
+@media(max-width:800px){.day{grid-template-columns:1fr 1fr}}@media(max-width:480px){.day{grid-template-columns:1fr}}</style>
+<section class="band" id="dia"><div class="wrap"><h2>El guion del jueves</h2><p class="lead">En cada elemento usa siempre los mismos 4 pasos. Nunca digas solo "está bien": di qué revisas y qué condición esperas.</p>
+<div class="day"><div><b>1. Identifico</b>"Este es el contenedor del dispensario 2; contiene y evita derrames bajo el dispensario."</div><div><b>2. Inspecciono</b>"Reviso que no tenga fisuras, grietas ni deformación y que esté hermético."</div><div><b>3. Confirmo</b>"Los sellos tipo bota tienen abrazaderas y tornillería; el sensor está operando."</div><div><b>4. Registro</b>"Si encuentro una anomalía, la atiendo, aviso a mantenimiento y la anoto en la bitácora con fecha y hora."</div></div>
+<h3 style="margin-top:26px">Checklist de preparación</h3><div class="chk" id="chk"></div>
+<p class="tip">Fuentes: Estándar EC1036 (DOF 28-jun-2018), guía de estudio y plan de evaluación de SERMARTE; periodicidades tomadas de la NOM-005-ASEA-2016 (DOF 7-nov-2016).</p>
+</div></section>
+
+<script>{
+const Z={
+disp:["Dispensario",["Revisa aleatoriamente que esté en condiciones, sin fugas y con todos sus elementos sujetos.","Mangueras y pistolas sin daño.","Válvula shut-off: en la base, a nivel de piso; corta flujo si un vehículo golpea el dispensario.","Válvulas de paso operando y sin fugas."],"Reviso el dispensario: sin fugas, elementos sujetos; abajo verifico la shut-off que corta el combustible en caso de impacto."],
+cont:["Contenedor del dispensario",["Sin pérdida de contención o hermeticidad, fisuras, grietas, rupturas, colapso o deformación.","Sellos mecánicos tipo bota con abrazaderas y tornillería.","Tierra física, sello tipo glándula y accesorios sujetos.","Sensores de fugas operando; cajas APE y sellos EYS con compuesto sellador.","Coples flexibles AP sin roturas, torceduras ni fugas.","Válvula shut-off y válvulas de paso."],"Abro el contenedor: está seco y hermético, sin grietas; sellos tipo bota completos, tierra física conectada, sensor funcionando y sellos EYS con compuesto."],
+paro:["Paro de emergencia",["En condiciones de operación.","Firmemente sujeto donde está instalado.","Botón tipo hongo que no esté flojo ni roto.","Es el botón rojo en la columna junto al dispensario: corta fuerza y alumbrado de dispensarios."],"El paro de emergencia está firme, el hongo no está flojo ni roto; corta la energía de dispensarios."],
+tanq:["Tanques de almacenamiento",["Usa EPP también en zona de tanques.","Revisa cada tanque de manera presencial.","Consola de control de inventarios funcionando.","Doble pared: el espacio entre las dos paredes es el espacio anular."],"Estoy en la zona de tanques con mi EPP; revisaré cada registro del tanque."],
+moto:["Contenedor de motobomba",["Sellos mecánicos tipo bota con abrazaderas y tornillería.","Tierra física, sello tipo glándula y accesorios.","Sensores de fugas operando; cajas APE y sellos EYS con compuesto sellador.","Detector mecánico de fugas funcionando según fabricante.","Coples flexibles AP sin rotura, torcedura ni fuga."],"La motobomba sumergible tiene su detector mecánico de fugas funcionando y el contenedor está hermético."],
+acc:["Registros de accesorios del tanque",["Boquilla de descarga: contenedor sin fisuras ni rupturas y con válvula de sobrellenado.","Bocatoma de descarga: tapa, sello y seguros de ajuste.","Tapa del contenedor sin rupturas, con sello O-ring.","Bocatoma de recuperación de vapores: sin fisuras, tapa hermética y empaque.","Sonda de medición: sin fisuras, boquilla con tapa.","Espacio anular: sin fisuras y con tapa.","Purga: sin fisuras y con tapa (suele estar del lado opuesto a la motobomba).","Tapas de registros herméticas y sin fracturas."],"Reviso descarga, vapores, sonda, espacio anular y purga: sin fisuras, con tapas y sellos; la descarga tiene válvula de sobrellenado."],
+vent:["Tubos de venteo",["Que mantengan su integridad operativa.","Permiten escapar vapores de gasolina de cada tanque."],"Los tubos de venteo están íntegros y libres para desfogar vapores."],
+elec:["Cuarto eléctrico",["En orden y limpio.","Tableros, centro de control de motores e interruptores de fuerza y alumbrado.","Luminarias: prender y apagar para ver que no estén fundidas."],"El cuarto eléctrico está ordenado, sin objetos ajenos; prendo y apago luminarias."],
+maq:["Cuarto de máquinas y agua",["Sistema hidroneumático en operación.","Bomba de agua funcionando.","Tinacos y cisternas limpios y sin fugas.","Cuarto en orden (ahí van compresores y bombas)."],"El hidroneumático y la bomba funcionan; tinacos y cisternas limpios y sin fugas."],
+plan:["Planta de luz de emergencia",["Verificar físicamente que esté en condiciones de operación.","Mantenimiento según fabricante."],"La planta de emergencia está lista para operar."],
+res:["Almacén temporal de residuos peligrosos",["Conforme a las políticas de la estación.","Residuos clasificados por CRETIB.","Manifiestos originales con sus 3 secciones firmadas.","Debe tener 1 extintor."],"El almacén de residuos peligrosos está ordenado y conforme a la política; los manifiestos están firmados."],
+ext:["Extintores",["Colocación correcta.","Vigentes, cargados y presurizados.","Sin obstrucciones ni daños.","9 kg ABC, recorrido máximo de 10 m."],"El extintor está en su lugar, vigente, cargado, con manómetro en verde y sin obstrucciones."],
+senal:["Señales y marcaje",["Señales y avisos verticales visibles y completos.","Marcaje horizontal visible y completo.","Conforme al Anexo 2 de la NOM-005-ASEA.","Sensores y alarmas funcionando."],"La señalización vertical y el marcaje del piso están visibles y completos conforme a la norma."],
+trampa:["Drenaje y trampa de combustibles",["Ahí se recolecta el producto derramado tras lavar.","Revisión diaria de hidrocarburos y operación.","Drenajes: limpieza cada 90 días."],"La trampa de combustibles opera y no tiene acumulación de hidrocarburo."]};
+const zp=document.getElementById('zp'),ch=document.getElementById('chips');
+const show=k=>{const [t,l,s]=Z[k];zp.innerHTML=`<h3>${t}</h3><ol>${l.map(x=>`<li>${x}</li>`).join('')}</ol><div class="say">Dilo así: "${s}"</div>`;document.querySelectorAll('.z').forEach(g=>g.classList.toggle('on',g.dataset.k===k));ch.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))};
+ch.innerHTML=Object.keys(Z).map(k=>`<button data-k="${k}">${Z[k][0]}</button>`).join('');
+ch.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});
+document.querySelectorAll('.z').forEach(g=>g.addEventListener('click',()=>show(g.dataset.k)));show('cont');
+
+const G=[["APE","Conexión a prueba de explosión."],["Sellos EYS","Aluminio libre de cobre inyectado que impide el paso de gases, vapores y flamas entre partes de la instalación eléctrica."],["Sello tipo bota","Sello mecánico que evita fugas donde el eje pasa de lo húmedo a lo seco."],["Sello tipo glándula","Sello de goma para cable eléctrico."],["Sello O-ring","Anillo entre adaptador de llenado o vapor y el tubo, para evitar fugas de vapores."],["Válvula shut-off","Cierre rápido en la base del dispensario; corta combustible y vapores si hay impacto vehicular."],["Válvula de paso","Válvula de control de flujo."],["Tierra física","Electrodos y líneas de tierra de la instalación eléctrica."],["Coples flexibles AP","Unen tuberías y absorben torsión, sismos, compresión y vibración."],["Motobomba","Bomba sumergible dentro del tanque que manda combustible al dispensario."],["Espacio anular","Espacio entre las dos paredes de un tanque de doble pared."],["Bocatoma de recuperación de vapores","Recupera vapores al transferir gasolina."],["Tubos de venteo","Dejan escapar vapores de cada tanque."],["Botón de paro de emergencia","Botón rojo en la columna junto al dispensario; desconecta fuerza y alumbrado."],["Cuarto de sucios","Guarda residuos NO peligrosos de operación y mantenimiento."],["Derrame","Cualquier descarga o vaciamiento de hidrocarburo líquido."],["Fuga","Escape accidental por pérdida de contención, líquido o gas."],["Autotanque","Vehículo con recipiente no desmontable para transportar combustible."],["Tipos de residuos","Sólidos urbanos, de manejo especial y peligrosos."],["Residuos de manejo especial","De procesos productivos, ni peligrosos ni urbanos, o de grandes generadores."],["EPP básico","Ropa de algodón y calzado contra impactos y antiderrapante."],["Nivel del EC","Nivel 2: actividades programadas, rutinarias, bajo instrucciones de un superior."]];
+const cards=document.getElementById('cards');cards.innerHTML=G.map(([a,b])=>`<button class="fc"><b>${a}</b><i>Toca para ver</i><span>${b}</span></button>`).join('');
+cards.addEventListener('click',e=>{const c=e.target.closest('.fc');if(c)c.classList.toggle('open')});
+
+const Q=[["¿Cuántos elementos tiene el EC1036?",["2","3","4","5"],1,"E3242 personal, E3243 equipo e instalaciones, E3244 mantenimiento."],
+["¿Cuál es el EPP básico del estándar?",["Casco y lentes","Ropa de algodón y calzado contra impactos y antiderrapante","Chaleco reflejante y guantes","Ropa sintética y botas de hule"],1,"El EC solo pide ropa de algodón y calzado de protección antiderrapante."],
+["Ante un derrame, ¿qué haces PRIMERO?",["Lavar con agua","Evacuar","Suspender la energía de los equipos que lo originaron","Llamar a bomberos"],2,"Corta → Para → Apaga → Saca → Corrige → Lava → Guarda."],
+["En un incendio, la respuesta esperada es:",["Usar todos los extintores","Paro de emergencia, evacuar y alertar a cuerpos de emergencia","Cerrar la estación y esperar","Lavar la zona"],1,"Paro · Evacúo · Llamo (Bomberos, Protección Civil, servicios médicos)."],
+["¿Dónde se recolecta el producto derramado tras lavar el área?",["Drenaje pluvial","Cuarto de sucios","Trampa de combustibles","Tanque de almacenamiento"],2,"Se lava con abundante agua y se recolecta en la trampa de combustibles."],
+["¿Qué significa la B de CRETIB?",["Básico","Biológico-infeccioso","Biodegradable","Bituminoso"],1,"Corrosivo, Reactivo, Explosivo, Tóxico ambiental, Inflamable, Biológico-infeccioso."],
+["¿Cuántas secciones firmadas tiene el manifiesto de residuos peligrosos?",["1","2","3","4"],2,"Generador, transportista y destinatario."],
+["La válvula shut-off se ubica:",["En la motobomba","En la parte inferior del dispensario a nivel de piso","En el tubo de venteo","En la bocatoma de descarga"],1,"Corta flujo de combustible y vapores ante un impacto vehicular."],
+["APE significa:",["Alta presión eléctrica","A prueba de explosión","Aislamiento para equipos","Accesorio de protección especial"],1,"Conexión a prueba de explosión."],
+["El sello tipo glándula es:",["Un sello de goma para cable eléctrico","Un anillo para vapores","Un sello de bombas","Un compuesto sellador"],0,"La glándula sella el paso del cable."],
+["¿Qué accesorio debe tener el contenedor de la boquilla de descarga?",["Válvula de sobrellenado","Detector mecánico","Sello EYS","Válvula de paso"],0,"Sin fisuras ni rupturas y con válvula de sobrellenado."],
+["El detector mecánico de fugas se revisa en:",["Dispensario","Motobomba","Tubo de venteo","Planta de emergencia"],1,"Debe funcionar según especificaciones del fabricante."],
+["El contenedor de la purga suele estar:",["Junto a la descarga","Del lado opuesto a la motobomba","Bajo el dispensario","En el cuarto de máquinas"],1,"Así lo indica el glosario del EC."],
+["¿Qué debe establecer el programa de mantenimiento?",["Solo los correctivos del mes","Equipos según manuales y periodicidad en un año calendario","Nombres de clientes","Precios del combustible"],1,"Detalle por manual o fabricante + periodicidad anual."],
+["¿Cuál NO es dato obligatorio de la bitácora?",["Fecha y hora","Firma autógrafa de quien registra","Registro de limpiezas","Precio por litro"],3,"Nombre, domicilio, equipo y firmas, detalle, limpiezas, firma autógrafa, fecha y hora."],
+["Mantenimiento correctivo es:",["Programado de lubricación","No programado para reparar o sustituir lo dañado","Limpieza diaria","Auditoría anual"],1,"El preventivo es el programado."],
+["La actitud de 'Limpieza' se evalúa en:",["Tu uniforme","La documentación sin manchas ni tachaduras","El piso de despacho","Los baños"],1,"Por eso lleva tus papeles impecables."],
+["¿Cada cuánto se revisa la trampa de combustibles según NOM-005?",["Diario","Mensual","Semestral","Anual"],0,"Revisión diaria de hidrocarburos y operabilidad."],
+["¿Cada cuánto se limpian los drenajes?",["Diario","Cada 30 días","Cada 90 días","Anual"],2,"Rejillas y registros cada 30 días; drenajes cada 90."],
+["Las instalaciones eléctricas se revisan al menos:",["Cada mes","Cada 4 meses","Cada 6 meses","Cada 5 años"],2,"Mínimo semestral."],
+["La señalización y marcaje horizontal se revisan al menos:",["Cada 4 meses","Cada año","Cada 2 años","Diario"],0,"Al menos cada 4 meses."],
+["Los contenedores de dispensarios y motobombas se revisan al menos:",["Cada 30 días","Cada 6 meses","Cada año","Solo si hay fuga"],0,"Al menos cada 30 días: sin daño y herméticos."],
+["Ante una anomalía que reporta un operador, ¿qué NO es parte de la respuesta?",["Acudir al lugar","Revisarla físicamente","Explicarle cómo resolverla","Esperar al siguiente turno"],3,"Voy · Veo · Digo · Anoto."],
+["¿Qué cuarto guarda residuos NO peligrosos?",["Cuarto eléctrico","Cuarto de máquinas","Cuarto de sucios","Almacén temporal"],2,"Los peligrosos van al almacén temporal de residuos peligrosos."],
+["Para obtener juicio 'competente' necesitas una suma de reactivos de al menos:",["80","90","95.90","100"],2,"Más al menos un reactivo cumplido en cada criterio de desempeño y producto."]];
+let i=0,sc=0,ans=false;const qe=document.getElementById('q');
+const draw=()=>{if(i>=Q.length){const p=Math.round(sc/Q.length*100);qe.innerHTML=`<h3>Sacaste ${sc} de ${Q.length} (${p}%)</h3><p>${p>=96?'¡Nivel supervisor certificado! Sigue así.':'Aún no llegas a 95.90. Repasa las que fallaste y vuelve a intentarlo.'}</p><button id="re">Repetir</button>`;document.getElementById('re').onclick=()=>{i=0;sc=0;draw()};return}
+const [t,o]=Q[i];ans=false;qe.innerHTML=`<div>Pregunta ${i+1} de ${Q.length} · aciertos ${sc}</div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div><h3>${t}</h3><div class="opts">${o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><p class="exp" id="ex"></p><button id="nx" hidden>Siguiente</button>`;
+qe.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||ans)return;ans=true;const j=+b.dataset.j,c=Q[i][2];if(j===c)sc++;else b.classList.add('no');qe.querySelectorAll('.opts button')[c].classList.add('ok');document.getElementById('ex').textContent=Q[i][3];const n=document.getElementById('nx');n.hidden=false;n.focus();n.onclick=()=>{i++;draw()}}};
+draw();
+
+const C=["Me sé los 3 elementos y su código","Puedo decir el EPP básico","Me sé la secuencia de derrame (7 pasos) y la de incendio (3)","Sé qué revisar en contenedor de dispensario y de motobomba","Sé los registros del tanque: descarga, vapores, sonda, anular, purga","Domino APE, EYS, bota, glándula, O-ring, shut-off","Sé qué lleva el manifiesto, el programa y la bitácora","Me sé los tiempos: diario, 30, 90 días, 4 y 6 meses, anual","Saqué 24 de 25 o más en el examen de práctica","Ropa de algodón y calzado de seguridad listos para el jueves"];
+const ck=document.getElementById('chk');let saved={};try{saved=JSON.parse(localStorage.getItem('ec1036chk')||'{}')}catch(e){}
+ck.innerHTML=C.map((x,j)=>`<label><input type="checkbox" data-j="${j}" ${saved[j]?'checked':''}><span>${x}</span></label>`).join('');
+ck.addEventListener('change',e=>{saved[e.target.dataset.j]=e.target.checked;try{localStorage.setItem('ec1036chk',JSON.stringify(saved))}catch(err){}});
+
+const T=new Date(2026,11,11,8,0,0);const tick=()=>{let d=Math.max(0,T-new Date());document.getElementById('dd').textContent=Math.floor(d/864e5);document.getElementById('hh').textContent=Math.floor(d/36e5)%24;document.getElementById('mm').textContent=Math.floor(d/6e4)%60};tick();setInterval(tick,30000);
+}</script></body></html>
